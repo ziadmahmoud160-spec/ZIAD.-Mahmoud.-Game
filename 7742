@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XO - ZIAD Game</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; background-color: #f0f0f0; margin: 0; padding: 0; }
+        h1 { color: #ff5733; margin-top: 30px; }
+        .board { display: grid; grid-template-columns: repeat(3, 100px); grid-gap: 5px; justify-content: center; margin-top: 50px; }
+        .cell { width: 100px; height: 100px; background-color: #fff; display: flex; align-items: center; justify-content: center; font-size: 50px; cursor: pointer; border-radius: 10px; box-shadow: 0 0 5px rgba(0,0,0,0.2); }
+        #message { margin-top: 30px; font-size: 24px; color: #28a745; }
+        button { margin-top: 20px; padding: 10px 20px; font-size: 16px; border-radius: 5px; border: none; background-color: #007bff; color: white; cursor: pointer; }
+        button:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+    <h1>لعبة XO</h1>
+    <div class="board" id="board">
+        <div class="cell" data-index="0"></div>
+        <div class="cell" data-index="1"></div>
+        <div class="cell" data-index="2"></div>
+        <div class="cell" data-index="3"></div>
+        <div class="cell" data-index="4"></div>
+        <div class="cell" data-index="5"></div>
+        <div class="cell" data-index="6"></div>
+        <div class="cell" data-index="7"></div>
+        <div class="cell" data-index="8"></div>
+    </div>
+    <div id="message"></div>
+    <button onclick="resetGame()">إعادة اللعب</button>
+
+    <script>
+        let board = Array(9).fill('');
+        let currentPlayer = 'X';
+        const cells = document.querySelectorAll('.cell');
+        const message = document.getElementById('message');
+
+        cells.forEach(cell => {
+            cell.addEventListener('click', () => {
+                const index = cell.getAttribute('data-index');
+                if(board[index] === '') {
+                    board[index] = currentPlayer;
+                    cell.textContent = currentPlayer;
+                    if(checkWinner()) {
+                        message.textContent = `لقد فاز اللاعب ${currentPlayer}!`;
+                        cells.forEach(c => c.style.pointerEvents = 'none');
+                    } else if(board.every(cell => cell !== '')) {
+                        message.textContent = 'تعادل!';
+                    } else {
+                        currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+                    }
+                }
+            });
+        });
+
+        function checkWinner() {
+            const winCombos = [
+                [0,1,2], [3,4,5], [6,7,8],
+                [0,3,6], [1,4,7], [2,5,8],
+                [0,4,8], [2,4,6]
+            ];
+            return winCombos.some(combo => combo.every(i => board[i] === currentPlayer));
+        }
+
+        function resetGame() {
+            board.fill('');
+            cells.forEach(cell => cell.textContent = '');
+            message.textContent = '';
+            currentPlayer = 'X';
+            cells.forEach(c => c.style.pointerEvents = 'auto');
+        }
+    </script>
+</body>
+</html>

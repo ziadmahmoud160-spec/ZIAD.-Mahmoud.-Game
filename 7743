@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flappy Bird - ZIAD Game</title>
+    <style>
+        body { margin: 0; background-color: #87CEEB; display: flex; justify-content: center; align-items: center; height: 100vh; font-family: Arial, sans-serif; }
+        canvas { background-color: #87CEEB; display: block; }
+        #message { position: absolute; top: 20px; font-size: 24px; color: #ff0000; text-align: center; width: 100%; }
+    </style>
+</head>
+<body>
+    <div id="message">اضغط على الشاشة للقفز!</div>
+    <canvas id="gameCanvas" width="400" height="600"></canvas>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let bird = { x: 50, y: 300, width: 30, height: 30, dy: 0 };
+        let gravity = 0.6;
+        let jump = -10;
+        let pipes = [];
+        let frame = 0;
+        let gameOver = false;
+
+        function createPipe() {
+            let gap = 120;
+            let topHeight = Math.floor(Math.random() * (canvas.height - gap - 100)) + 50;
+            pipes.push({ x: canvas.width, y: 0, width: 50, height: topHeight });
+            pipes.push({ x: canvas.width, y: topHeight + gap, width: 50, height: canvas.height - topHeight - gap });
+        }
+
+        function drawBird() {
+            ctx.fillStyle = 'yellow';
+            ctx.fillRect(bird.x, bird.y, bird.width, bird.height);
+        }
+
+        function drawPipes() {
+            ctx.fillStyle = 'green';
+            pipes.forEach(pipe => ctx.fillRect(pipe.x, pipe.y, pipe.width, pipe.height));
+        }
+
+        function update() {
+            if(gameOver) return;
+
+            bird.dy += gravity;
+            bird.y += bird.dy;
+
+            if(frame % 90 === 0) createPipe();
+
+            pipes.forEach(pipe => pipe.x -= 3);
+
+            pipes.forEach(pipe => {
+                if(bird.x < pipe.x + pipe.width && bird.x + bird.width > pipe.x &&
+                   bird.y < pipe.y + pipe.height && bird.y + bird.height > pipe.y) {
+                    gameOver = true;
+                    document.getElementById('message').textContent = 'انتهت اللعبة!';
+                }
+            });
+
+            if(bird.y + bird.height > canvas.height || bird.y < 0) {
+                gameOver = true;
+                document.getElementById('message').textContent = 'انتهت اللعبة!';
+            }
+
+            frame++;
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            drawBird();
+            drawPipes();
+        }
+
+        function loop() {
+            update();
+            draw();
+            if(!gameOver) requestAnimationFrame(loop);
+        }
+
+        canvas.addEventListener('click', () => {
+            if(!gameOver) bird.dy = jump;
+            else location.reload();
+        });
+
+        loop();
+    </script>
+</body>
+</html>

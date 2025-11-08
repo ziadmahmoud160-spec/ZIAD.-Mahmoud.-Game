@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZIAD Game</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; background-color: #f0f0f0; margin: 0; padding: 0; }
+        h1 { color: #ff5733; margin-top: 30px; }
+        .game-container { display: flex; justify-content: center; gap: 20px; margin-top: 50px; flex-wrap: wrap; }
+        .game { background-color: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.2); width: 200px; }
+        .game a { text-decoration: none; color: #fff; background-color: #28a745; padding: 10px 15px; border-radius: 5px; display: inline-block; margin-top: 15px; }
+        .game a:hover { background-color: #218838; }
+    </style>
+</head>
+<body>
+    <h1>ZIAD Game</h1>
+    <div class="game-container">
+        <div class="game">
+            <h2>لعبة XO</h2>
+            <p>لعبة بسيطة بين لاعبين</p>
+            <a href="xo.html">ابدأ اللعب</a>
+        </div>
+        <div class="game">
+            <h2>لعبة Flappy Bird</h2>
+            <p>حرك الطائر وتجنب العقبات!</p>
+            <a href="flappy.html">ابدأ اللعب</a>
+        </div>
+    </div>
+</body>
+</html>xo.html
